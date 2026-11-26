@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conversion-Tracking und Datenarchitektur | DDM</title>
+  <meta name="description" content="Conversion-Tracking, das Käufe, Anfragen und ihre Werte zuverlässig ins Werbekonto bringt: datenschutzkonform, mit Messkonzept und Abgleich gegen echte Bestellungen." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1b1e27" />
+  <link rel="canonical" href="https://datadrivenmarketing.de/leistungen/tracking/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DDM Data Driven Marketing" />
+  <meta property="og:title" content="Conversion-Tracking und Datenarchitektur" />
+  <meta property="og:description" content="Messkonzept, Einrichtung und Prüfung von Conversion-Tracking, damit Kampagnen auf belastbaren Zahlen optimieren." />
+  <meta property="og:url" content="https://datadrivenmarketing.de/leistungen/tracking/" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:image" content="https://datadrivenmarketing.de/images/data_driven_marketing_Logo_darkgrey_1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Logo der DDM Data Driven Marketing GmbH" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Verbindungsaufbau zu den beiden fremden Origins vorziehen. Das
+       Consent-Skript erzeugt den Banner, und der ist auf dem Handy mit rund
+       47 % der Flaeche das groesste gemalte Element: Solange DNS, TCP und
+       TLS zu dieser Origin noch laufen, steht der Largest Contentful Paint.
+       Der Tag Manager wird vom Consent-Skript ohnehin bei jedem Aufruf
+       geladen, mit Consent-Mode-Default "denied" - der Hinweis zieht also
+       nur den Verbindungsaufbau vor und erzeugt keinen Datenfluss, den es
+       nicht ohnehin gaebe. crossorigin muss beim Consent-Skript stehen,
+       weil es selbst mit crossorigin geladen wird; ohne das Attribut
+       oeffnet der Browser eine zweite Verbindung. -->
+  <link rel="preconnect" href="https://ddm-consent-preview.datadrivenmarketing.workers.dev" crossorigin />
+  <link rel="preconnect" href="https://www.googletagmanager.com" />
+
+  <!-- Consent-Banner. Muss vor allem anderen stehen: Das Skript setzt den
+       Consent-Mode-Default auf "denied" und laedt erst danach den Tag Manager.
+       Wird diese Reihenfolge umgestellt, feuern Tags vor der Einwilligung. -->
+  <script src="https://ddm-consent-preview.datadrivenmarketing.workers.dev/v1.1.2/consent.js"
+    integrity="sha384-jBr8HaQIqR9gSQsaV+DHL2rydJ4GyaGCED+fvA4SBF7zEqYxDO3Y6B9Ml+SRMO+2"
+    crossorigin="anonymous"
+    data-gtm="GTM-KN44W5SD"
+    data-site="ddm-website"
+    data-endpoint="https://ddm-consent-preview.datadrivenmarketing.workers.dev/api/consent"
+    data-privacy="/datenschutz"
+    data-imprint="/impressum"
+    data-accent="#3354a1"></script>
+
+
+  <!-- Favicons. Absolute Pfade, damit dieselben vier Zeilen in jeder
+       Verzeichnistiefe gelten. Erzeugt von scripts/favicons.mjs aus dem
+       offiziellen Signet. -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="../../dist/output.css" />
+</head>
+
+<body class="bg-canvas font-body text-ink-950 antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-control focus:bg-ink-950 focus:px-4 focus:py-2 focus:text-white">
+    Zum Inhalt springen
+  </a>
+
+  <!-- ===== HEADER ===== -->
+  <header id="header" class="sticky top-0 z-40 border-b border-ink-200 transition-shadow duration-200">
+    <div class="container-page flex items-center gap-6 py-4">
+      <a href="/" class="flex flex-shrink-0 items-center" aria-label="DDM Data Driven Marketing – Startseite">
+        <img src="../../Logos/ddm Logo svg/ddm_Logo_darkgrey.svg" alt="DDM Data Driven Marketing" class="h-8 w-auto" width="592" height="216" />
+      </a>
+
+
+      <nav class="ml-auto hidden items-center gap-8 md:flex" aria-label="Hauptnavigation">
+        <a href="/#leistungen" class="nav-link">Leistungen</a>
+        <a href="/#prozess" class="nav-link">Prozess</a>
+        <a href="/#cases" class="nav-link">Cases</a>
+        <a href="/team" class="nav-link">Team</a>
+        <a href="/#faq" class="nav-link">FAQ</a>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-3 md:ml-0">
+        <a href="/#kontakt" class="btn-primary hidden sm:inline-flex">Analyse anfragen</a>
+        <button
+          class="js-menu-toggle inline-flex h-10 w-10 items-center justify-center
+          rounded-control border border-ink-200 md:hidden"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Menü öffnen"
+        >
+          <span class="relative block h-3.5 w-4" aria-hidden="true">
+            <span class="absolute inset-x-0 top-0 h-[1.5px] bg-ink-950"></span>
+            <span class="absolute inset-x-0 top-1/2 h-[1.5px] -translate-y-1/2 bg-ink-950"></span>
+            <span class="absolute inset-x-0 bottom-0 h-[1.5px] bg-ink-950"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="border-t border-ink-200 bg-white md:hidden">
+      <nav class="container-page flex flex-col py-2" aria-label="Mobile Navigation">
+        <a href="/#leistungen" class="border-b border-ink-100 py-3 font-body text-ink-950">Leistungen</a>
+        <a href="/#prozess" class="border-b border-ink-100 py-3 font-body text-ink-950">Prozess</a>
+        <a href="/#cases" class="border-b border-ink-100 py-3 font-body text-ink-950">Cases</a>
+        <a href="/team" class="border-b border-ink-100 py-3 font-body text-ink-950">Team</a>
+        <a href="/#faq" class="border-b border-ink-100 py-3 font-body text-ink-950">FAQ</a>
+        <a href="/#kontakt" class="py-3 font-body font-medium text-accent-600">Analyse anfragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="border-b border-ink-200 bg-white">
+    <nav class="container-page py-3" aria-label="Brotkrumen">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1" role="list">
+        <li><a href="/" class="nav-link">Startseite</a></li>
+        <li class="text-ink-400" aria-hidden="true">/</li>
+        <li><a href="/#leistungen" class="nav-link">Leistungen</a></li>
+        <li class="text-ink-400" aria-hidden="true">/</li>
+        <li><span class="font-body text-[0.9375rem] text-ink-950" aria-current="page">Tracking &amp; Datenarchitektur</span></li>
+      </ol>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <!-- ===== HERO =====
+         Seite hinter der Startseitenkarte "Tracking & Datenarchitektur".
+         Aufbau angelehnt an eine Produktseite eines Wettbewerbers; von dort
+         bewusst nicht übernommen: Prozent- und Benchmarkangaben, Preise,
+         Umsetzungsschritte und das Versprechen, Besucher ohne Einwilligung
+         zu zählen. Die Argumente stammen aus den eigenen Präsentationen,
+         ohne Kundendaten. -->
+    <section class="pb-12 pt-14 sm:pb-16 sm:pt-16">
+      <div class="container-page">
+        <p class="section-eyebrow">Leistungen</p>
+        <h1 class="section-title max-w-[24ch]">
+          Conversion-Tracking und Datenarchitektur
+        </h1>
+        <p class="measure mt-5 text-lg leading-relaxed text-ink-800">
+          Kampagnen optimieren auf das, was im Werbekonto ankommt. Fehlen dort Bestellwerte oder
+          Anfragen, lernt die Gebotsstrategie aus Lücken. Wir richten die Messung so ein, dass
+          Käufe, Anfragen und ihre Werte zuverlässig ankommen, datenschutzkonform und nachgeprüft.
+        </p>
+        <p class="measure mt-4 leading-relaxed text-ink-800">
+          Tracking ist für uns die Voraussetzung jeder Optimierung. Ohne verlässliche Daten
+          optimiert eine Kampagne auf Vermutungen.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/#kontakt" class="js-cta btn-primary" data-source="leistung_tracking_hero">Tracking prüfen lassen</a>
+          <a href="#befunde" class="btn-secondary">Typische Befunde</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OPTIMIERUNGSSIGNAL =====
+         Aus dem Unternehmensdeck, Folie Steuerungslogik. Die Randfarbe
+         steigt von ink-300 bis accent-600 mit der Nähe zum
+         Geschäftsergebnis; Nummer und Unterzeile tragen dieselbe
+         Information, die Farbe ist nicht allein. -->
+    <section id="signal" aria-labelledby="signal-title" class="section-shell bg-white">
+      <div class="container-page">
+        <div class="section-head">
+          <h2 id="signal-title" class="section-title">Wie tief das Optimierungssignal reicht</h2>
+          <p class="section-lead">
+            Werbeplattformen optimieren auf das Signal, das sie zuerst sehen. Das Ergebnis, auf das
+            es ankommt, liegt meist weiter hinten im Geschäftsprozess.
+          </p>
+        </div>
+
+        <div class="grid gap-12">
+          <div>
+            <h3 class="font-body text-sm font-medium uppercase tracking-wide text-ink-700">Leadgenerierung</h3>
+            <ol class="mt-5 grid gap-6 sm:grid-cols-4 sm:gap-4" role="list">
+              <li class="border-t-2 border-ink-300 pt-4">
+                <span class="font-display text-xl text-ink-400" aria-hidden="true">01</span>
+                <p class="mt-2 font-body font-medium text-ink-950">Anzeige</p>
+                <p class="mt-1 text-sm text-ink-700">das erste Signal</p>
+              </li>
+              <li class="border-t-2 border-accent-200 pt-4">
+                <span class="font-display text-xl text-ink-400" aria-hidden="true">02</span>
+                <p class="mt-2 font-body font-medium text-ink-950">Anfrage oder Termin</p>
+              </li>
+              <li class="border-t-2 border-accent-400 pt-4">
+                <span class="font-display text-xl text-ink-400" aria-hidden="true">03</span>
+                <p class="mt-2 font-body font-medium text-ink-950">Qualifikation</p>
+              </li>
+              <li class="border-t-2 border-accent-600 pt-4">
+                <span class="font-display text-xl text-accent-600" aria-hidden="true">04</span>
+                <p class="mt-2 font-body font-medium text-ink-950">Termin wahrgenommen</p>
+                <p class="mt-1 text-sm text-ink-700">das Geschäftsergebnis</p>
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="font-body text-sm font-medium uppercase tracking-wide text-ink-700">E-Commerce</h3>
+            <ol class="mt-5 grid gap-6 sm:grid-cols-4 sm:gap-4" role="list">
+              <li class="border-t-2 border-ink-300 pt-4">
+                <span class="font-display text-xl text-ink-400" aria-hidden="true">01</span>
+                <p class="mt-2 font-body font-medium text-ink-950">Anzeige</p>
+                <p class="mt-1 text-sm text-ink-700">das erste Signal</p>
+              </li>
+              <li class="border-t-2 border-accent-200 pt-4">
+                <span class="font-display text-xl text-ink-400" aria-hidden="true">02</span>
+                <p class="mt-2 font-body font-medium text-ink-950">Bestellung</p>
+              </li>
+              <li class="border-t-2 border-accent-400 pt-4">
+                <span class="font-display text-xl text-ink-400" aria-hidden="true">03</span>
+                <p class="mt-2 font-body font-medium text-ink-950">Retoure und Storno</p>
+              </li>
+              <li class="border-t-2 border-accent-600 pt-4">
+                <span class="font-display text-xl text-accent-600" aria-hidden="true">04</span>
+                <p class="mt-2 font-body font-medium text-ink-950">Deckungsbeitrag</p>
+                <p class="mt-1 text-sm text-ink-700">das Geschäftsergebnis</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="measure mt-12 leading-relaxed text-ink-800">
+          Je näher das Signal am Geschäftsergebnis liegt, desto fundierter lässt sich Budget
+          steuern. Auf dem Weg dorthin entstehen Lücken: Besucher willigen nicht ein, Blocker
+          unterdrücken Messungen, ein Kauf beginnt auf dem Handy und endet am Rechner.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== AUSBAUSTUFEN =====
+         Drei Stufen aus dem Pitch-Deck. Der Absatz zu den Grenzen der
+         Messung ist Absicht: Er steht dort, wo ein Wettbewerber "bis zu
+         100 %" verspricht. -->
+    <section id="stufen" aria-labelledby="stufen-title" class="section-shell">
+      <div class="container-page section-grid">
+        <div class="section-aside">
+          <h2 id="stufen-title" class="section-title">Was wir messbar machen</h2>
+          <p class="section-lead">
+            Wir bauen die Messung in Stufen auf. Jede Stufe setzt voraus, dass die vorige stimmt.
+          </p>
+        </div>
+
+        <div class="section-main">
+          <ol class="grid gap-8" role="list">
+            <li class="border-t border-ink-300 pt-5">
+              <p class="font-body text-sm font-medium uppercase tracking-wide text-accent-600">Stufe 1</p>
+              <h3 class="mt-2 font-body text-lg font-medium text-ink-950">Verlässliche Messgrundlage</h3>
+              <p class="measure mt-2 text-ink-800">
+                Bestellungen, Umsätze und qualifizierte Anfragen kommen datenschutzkonform im
+                Werbekonto an, jede Bestellung mit ihrem tatsächlichen Wert und einer eindeutigen
+                Bestellnummer.
+              </p>
+            </li>
+            <li class="border-t border-ink-300 pt-5">
+              <p class="font-body text-sm font-medium uppercase tracking-wide text-accent-600">Stufe 2</p>
+              <h3 class="mt-2 font-body text-lg font-medium text-ink-950">Abschlüsse einbeziehen</h3>
+              <p class="measure mt-2 text-ink-800">
+                Anfragen werden nach Qualität und tatsächlichem Abschluss bewertet. Das setzt voraus,
+                dass Daten aus Vertrieb oder Warenwirtschaft zurückfließen.
+              </p>
+            </li>
+            <li class="border-t border-ink-300 pt-5">
+              <p class="font-body text-sm font-medium uppercase tracking-wide text-accent-600">Stufe 3</p>
+              <h3 class="mt-2 font-body text-lg font-medium text-ink-950">Auf Deckungsbeitrag steuern</h3>
+              <p class="measure mt-2 text-ink-800">
+                Budgets richten sich nach dem Ertrag je Produktgruppe, sobald Margendaten vorliegen
+                und sich technisch einbinden lassen.
+              </p>
+              <p class="mt-3">
+                <a href="/leistungen/google-ads/deckungsbeitrag" class="font-body text-sm text-accent-600 underline-offset-4 hover:text-ink-950 hover:underline">Wie ein Zielwert aus dem Deckungsbeitrag entsteht →</a>
+              </p>
+            </li>
+          </ol>
+
+          <h3 class="mt-12 font-body text-lg font-medium text-ink-950">Wo die Messung Grenzen hat</h3>
+          <p class="measure mt-2 leading-relaxed text-ink-800">
+            Vollständig erfassen lässt sich keine Customer Journey. Einwilligungen, Gerätewechsel
+            und die Grenzen der Attribution lassen immer Lücken. Unser Ziel ist eine belastbare und
+            in sich stimmige Datenbasis. Serverseitiges Tracking setzen wir ein, wo es die Messung
+            robuster macht, und auch dann nur im Rahmen der Einwilligung.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BEFUNDE =====
+         Symptome aus übernommenen Konten und aus eigenen Messungen. Bewusst
+         nur das Symptom, nie die Lösung. -->
+    <section id="befunde" aria-labelledby="befunde-title" class="section-shell bg-white">
+      <div class="container-page">
+        <div class="section-head">
+          <h2 id="befunde-title" class="section-title">Was wir in übernommenen Konten finden</h2>
+          <p class="section-lead">
+            Die meisten Messfehler fallen im Konto nicht auf. Es meldet einfach weniger oder das
+            Falsche.
+          </p>
+        </div>
+
+        <ul class="grid gap-4 sm:grid-cols-2" role="list">
+          <li class="surface p-6">
+            <p class="text-ink-800">Der Kauf zählt den Aufruf der Bestätigungsseite, mit einem festen Wert. Der tatsächliche Bestellwert kommt nie an.</p>
+          </li>
+          <li class="surface p-6">
+            <p class="text-ink-800">Anfragen über Formular oder Telefon sind im Konto gar nicht als Conversion angelegt.</p>
+          </li>
+          <li class="surface p-6">
+            <p class="text-ink-800">Kampagnen laufen seit Monaten ohne erfasste Conversion. Ob sie wirken, kann niemand sagen.</p>
+          </li>
+          <li class="surface p-6">
+            <p class="text-ink-800">Neue Seiten oder Kampagnen sind ohne Tag gestartet und melden nichts.</p>
+          </li>
+          <li class="surface p-6">
+            <p class="text-ink-800">Ob Cookie-Banner und Consent Mode zusammenspielen, hat nie jemand geprüft.</p>
+          </li>
+          <li class="surface p-6">
+            <p class="text-ink-800">Der erste Seitenaufruf nach der Zustimmung geht verloren, und mit ihm die Herkunft des Besuchs.</p>
+          </li>
+          <li class="surface p-6">
+            <p class="text-ink-800">Das Formular meldet jeden Absendeversuch als Anfrage, auch die, die an der Prüfung der Eingaben scheitern.</p>
+          </li>
+          <li class="surface p-6">
+            <p class="text-ink-800">Die gemeldeten Conversions wurden nie mit den tatsächlichen Bestellungen abgeglichen.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== ABLAUF =====
+         Vier Schritte aus dem Tracking-Folgetermin, dunkle Fläche wie die
+         Prozess-Sektion der Startseite. -->
+    <section id="ablauf" aria-labelledby="ablauf-title" class="brand-gradient-dark section-shell text-white">
+      <div class="container-page">
+        <div class="section-head">
+          <h2 id="ablauf-title" class="section-title text-white">So gehen wir vor</h2>
+          <p class="section-lead text-ink-300">
+            Vom ersten Blick ins Konto bis zur Übergabe in vier Schritten.
+          </p>
+        </div>
+
+        <ol class="grid gap-10 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4" role="list">
+          <li class="border-t border-ink-800 pt-6">
+            <span class="font-display text-2xl text-ink-600" aria-hidden="true">01</span>
+            <h3 class="mt-3 font-body text-lg font-medium">Bestandsaufnahme</h3>
+            <p class="mt-3 text-ink-300">
+              Wir sichten Conversion-Ziele, Tags, Analytics und Consent-Einstellungen. Dabei trennen
+              wir, was belegt ist, was wir vermuten und was offen bleibt.
+            </p>
+          </li>
+          <li class="border-t border-ink-800 pt-6">
+            <span class="font-display text-2xl text-ink-600" aria-hidden="true">02</span>
+            <h3 class="mt-3 font-body text-lg font-medium">Messkonzept</h3>
+            <p class="mt-3 text-ink-300">
+              Gemeinsam legen wir fest, welche Geschäftsereignisse zählen, wie ihr Wert definiert ist
+              und woran die Abnahme gemessen wird.
+            </p>
+          </li>
+          <li class="border-t border-ink-800 pt-6">
+            <span class="font-display text-2xl text-ink-600" aria-hidden="true">03</span>
+            <h3 class="mt-3 font-body text-lg font-medium">Einrichtung</h3>
+            <p class="mt-3 text-ink-300">
+              Wir richten die Messung ein und verbinden sie mit den Einwilligungen aus Ihrem
+              Cookie-Banner. Jedes Ereignis erhält den Namen und den Wert aus dem Messkonzept.
+            </p>
+          </li>
+          <li class="border-t border-ink-800 pt-6">
+            <span class="font-display text-2xl text-ink-600" aria-hidden="true">04</span>
+            <h3 class="mt-3 font-body text-lg font-medium">Prüfung und Übergabe</h3>
+            <p class="mt-3 text-ink-300">
+              Ein Testkauf oder eine Testanfrage zeigt, ob jedes Ereignis mit dem richtigen Wert
+              ankommt. Danach gleichen wir mit den tatsächlichen Bestellungen ab und dokumentieren
+              das Setup.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== FAQ =====
+         Muster wie auf der Startseite. Zum Banner keine Prozentwerte: Die
+         Zahlen im Consent-Rate-Deck stammen aus einem fremden Leitfaden und
+         sind keine DDM-Messwerte. -->
+    <section id="faq" aria-labelledby="faq-title" class="section-shell bg-ink-100">
+      <div class="container-page section-grid">
+        <div class="section-aside">
+          <h2 id="faq-title" class="section-title">Häufige Fragen</h2>
+        </div>
+
+        <div class="section-main">
+        <div class="grid gap-3">
+          <div class="surface px-6">
+            <h3>
+              <button class="faq__btn group flex w-full items-center justify-between gap-4 py-5 text-left font-body text-ink-950 transition-colors aria-expanded:text-accent-600" type="button" aria-expanded="false" aria-controls="faq-1">
+                <span>Kann ich meinen Cookie-Banner behalten?</span>
+                <span class="relative flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-ink-300 transition-colors group-aria-expanded:border-accent-600" aria-hidden="true">
+                  <span class="absolute h-[1.5px] w-2.5 bg-current"></span>
+                  <span class="absolute h-2.5 w-[1.5px] bg-current transition-transform duration-200 ease-in-out group-aria-expanded:rotate-90 group-aria-expanded:opacity-0"></span>
+                </span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-1">
+              <p class="measure text-ink-700">In den meisten Fällen ja. Wir prüfen, ob der Banner die Einwilligungen korrekt an Tag Manager und Werbeplattformen weitergibt. Wie viele Besucher zustimmen, hängt auch von Gestaltung, Position und Beschriftung des Banners ab. Ob eine Änderung rechtlich zulässig ist, klären Sie mit Ihrer Datenschutzberatung.</p>
+            </div>
+          </div>
+
+          <div class="surface px-6">
+            <h3>
+              <button class="faq__btn group flex w-full items-center justify-between gap-4 py-5 text-left font-body text-ink-950 transition-colors aria-expanded:text-accent-600" type="button" aria-expanded="false" aria-controls="faq-2">
+                <span>Was bringt serverseitiges Tracking?</span>
+                <span class="relative flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-ink-300 transition-colors group-aria-expanded:border-accent-600" aria-hidden="true">
+                  <span class="absolute h-[1.5px] w-2.5 bg-current"></span>
+                  <span class="absolute h-2.5 w-[1.5px] bg-current transition-transform duration-200 ease-in-out group-aria-expanded:rotate-90 group-aria-expanded:opacity-0"></span>
+                </span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-2">
+              <p class="measure text-ink-700">Die Messdaten laufen über einen eigenen Server, bevor sie an die Werbeplattformen gehen. Das macht die Messung robuster gegen Browser-Einschränkungen und Blocker und gibt Ihnen mehr Kontrolle darüber, welche Daten weitergegeben werden. Eine Einwilligung ersetzt es nicht: Wer ablehnt, wird bei uns auch serverseitig nicht erfasst.</p>
+            </div>
+          </div>
+
+          <div class="surface px-6">
+            <h3>
+              <button class="faq__btn group flex w-full items-center justify-between gap-4 py-5 text-left font-body text-ink-950 transition-colors aria-expanded:text-accent-600" type="button" aria-expanded="false" aria-controls="faq-3">
+                <span>Wir planen einen Relaunch. Lohnt sich das jetzt noch?</span>
+                <span class="relative flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-ink-300 transition-colors group-aria-expanded:border-accent-600" aria-hidden="true">
+                  <span class="absolute h-[1.5px] w-2.5 bg-current"></span>
+                  <span class="absolute h-2.5 w-[1.5px] bg-current transition-transform duration-200 ease-in-out group-aria-expanded:rotate-90 group-aria-expanded:opacity-0"></span>
+                </span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-3">
+              <p class="measure text-ink-700">Ja. Messkonzept, Benennungen und Ereignisdefinitionen lassen sich in das neue System mitnehmen. Was bis zum Relaunch gemessen wird, liefert die Vergleichsbasis für die Zeit danach.</p>
+            </div>
+          </div>
+
+          <div class="surface px-6">
+            <h3>
+              <button class="faq__btn group flex w-full items-center justify-between gap-4 py-5 text-left font-body text-ink-950 transition-colors aria-expanded:text-accent-600" type="button" aria-expanded="false" aria-controls="faq-4">
+                <span>Wem gehören Werbekonten und Tracking-Setup?</span>
+                <span class="relative flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-ink-300 transition-colors group-aria-expanded:border-accent-600" aria-hidden="true">
+                  <span class="absolute h-[1.5px] w-2.5 bg-current"></span>
+                  <span class="absolute h-2.5 w-[1.5px] bg-current transition-transform duration-200 ease-in-out group-aria-expanded:rotate-90 group-aria-expanded:opacity-0"></span>
+                </span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-4">
+              <p class="measure text-ink-700">Ihnen. Werbekonten, Tag Manager und Analytics laufen auf Ihre Zugänge. Endet die Zusammenarbeit, bleibt das Setup samt Dokumentation bei Ihnen.</p>
+            </div>
+          </div>
+
+          <div class="surface px-6">
+            <h3>
+              <button class="faq__btn group flex w-full items-center justify-between gap-4 py-5 text-left font-body text-ink-950 transition-colors aria-expanded:text-accent-600" type="button" aria-expanded="false" aria-controls="faq-5">
+                <span>Reicht sauberes Tracking für bessere Kampagnen?</span>
+                <span class="relative flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border border-ink-300 transition-colors group-aria-expanded:border-accent-600" aria-hidden="true">
+                  <span class="absolute h-[1.5px] w-2.5 bg-current"></span>
+                  <span class="absolute h-2.5 w-[1.5px] bg-current transition-transform duration-200 ease-in-out group-aria-expanded:rotate-90 group-aria-expanded:opacity-0"></span>
+                </span>
+              </button>
+            </h3>
+            <div class="faq__panel" id="faq-5">
+              <p class="measure text-ink-700">Es liefert die Grundlage. Welche Suchanfragen, Kanäle und Budgets sich rechnen, zeigt sich in der laufenden <a href="/leistungen/google-ads/" class="text-accent-700 underline underline-offset-2 hover:text-ink-950">Kampagnenbetreuung</a>, die auf diesen Daten aufbaut.</p>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== MEHR ===== -->
+    <section id="mehr" aria-labelledby="mehr-title" class="section-shell bg-white">
+      <div class="container-page">
+        <div class="section-head">
+          <h2 id="mehr-title" class="section-title">Ergebnisse und Hintergründe</h2>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <article class="surface card-hover p-7 sm:p-8">
+            <p class="font-body text-xs font-medium uppercase tracking-wide text-ink-700">Microsoft Ads · E-Commerce</p>
+            <h3 class="mt-2 font-body text-lg font-medium text-ink-950">Microsoft-Ads-Account von 4,44&times; auf 9,17&times; ROAS entwickelt</h3>
+            <p class="mt-3 text-ink-800">
+              Übernommen mit strukturellen Altlasten und unvollständiger Umsatzmessung, dann
+              Schritt für Schritt wirtschaftlicher gemacht.
+            </p>
+            <p class="mt-4">
+              <a href="/cases/microsoft-ads-profitabel-machen" class="font-body text-sm text-accent-600 underline-offset-4 hover:text-ink-950 hover:underline">Wie ein E-Commerce-Account zu vollständiger Umsatzmessung kam →</a>
+            </p>
+          </article>
+          <article class="surface card-hover p-7 sm:p-8">
+            <p class="font-body text-xs font-medium uppercase tracking-wide text-ink-700">Google Ads · Gesundheitsbereich</p>
+            <h3 class="mt-2 font-body text-lg font-medium text-ink-950">Vom Klick bis zum wahrgenommenen Termin messbar</h3>
+            <p class="mt-3 text-ink-800">
+              Die Messung reicht über die Terminbuchung hinaus bis zum Status des Termins.
+            </p>
+            <p class="mt-4">
+              <a href="/cases/google-ads-leadgenerierung" class="font-body text-sm text-accent-600 underline-offset-4 hover:text-ink-950 hover:underline">Wie die Tracking-Kette bis zum Termin aufgebaut wurde →</a>
+            </p>
+          </article>
+          <article class="surface card-hover p-7 sm:p-8">
+            <p class="font-body text-xs font-medium uppercase tracking-wide text-ink-700">Hintergrund</p>
+            <h3 class="mt-2 font-body text-lg font-medium text-ink-950">Zielwerte aus dem Deckungsbeitrag</h3>
+            <p class="mt-3 text-ink-800">
+              Sobald Bestellwerte im Konto ankommen, lassen sich Ziel-ROAS und Ziel-CPA aus dem
+              Deckungsbeitrag herleiten.
+            </p>
+            <p class="mt-4">
+              <a href="/leistungen/google-ads/deckungsbeitrag" class="font-body text-sm text-accent-600 underline-offset-4 hover:text-ink-950 hover:underline">Wie ein Zielwert aus dem Deckungsbeitrag entsteht →</a>
+            </p>
+          </article>
+          <article class="surface card-hover p-7 sm:p-8">
+            <p class="font-body text-xs font-medium uppercase tracking-wide text-ink-700">Leistungen</p>
+            <h3 class="mt-2 font-body text-lg font-medium text-ink-950">Kampagnenbetreuung</h3>
+            <p class="mt-3 text-ink-800">
+              Auf der Messung baut die laufende Steuerung von Suchanfragen, Kanälen und Budgets auf.
+            </p>
+            <p class="mt-4">
+              <a href="/leistungen/google-ads/" class="font-body text-sm text-accent-600 underline-offset-4 hover:text-ink-950 hover:underline">Google-Ads-Betreuung →</a>
+            </p>
+            <p class="mt-2">
+              <a href="/leistungen/microsoft-ads/" class="font-body text-sm text-accent-600 underline-offset-4 hover:text-ink-950 hover:underline">Microsoft-Advertising-Betreuung →</a>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section aria-labelledby="cta-title" class="section-shell">
+      <div class="container-page">
+        <h2 id="cta-title" class="section-title max-w-[28ch]">
+          Was misst Ihr Werbekonto heute?
+        </h2>
+        <p class="measure mt-5 text-lg leading-relaxed text-ink-800">
+          Wir sehen uns Conversion-Ziele, Tags und Consent-Einstellungen an. Sie erfahren, welche
+          Messung trägt und wo Daten fehlen.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="/#kontakt" class="js-cta btn-primary" data-source="leistung_tracking_cta">Analyse anfragen</a>
+          <a href="/marketing-audit" class="btn-secondary">Wie die Analyse abläuft</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo" class="bg-ink-950 text-white">
+    <div class="container-page grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
+      <div>
+        <!-- Logo und Google-Partner-Badge nebeneinander. Das Badge steht
+             ausserdem in der Hero der Startseite, in einem eigenen Abschnitt
+             auf /leistungen/google-ads/ und auf team.html. Faellt der Status
+             weg, muss es an allen vier Stellen verschwinden. -->
+        <div class="flex flex-wrap items-center gap-5">
+          <img src="../../Logos/ddm Logo svg/ddm_Logo_weiß.svg" alt="DDM Data Driven Marketing" class="h-8 w-auto" width="592" height="216" />
+          <a href="https://www.google.com/partners/agency?id=7275523841"
+             target="_blank" rel="noopener" class="inline-flex shrink-0"
+             aria-label="Google Partner, Eintrag bei Google Partners ansehen">
+            <img src="/Logos/google-partner-badge.svg" alt="Google Partner"
+                 width="304" height="291" loading="lazy" decoding="async" class="h-10 w-auto" />
+          </a>
+        </div>
+        <p class="mt-4 max-w-[40ch] text-sm text-ink-400">
+          Datengetriebener Growth- und Performance-Partner für Mittelstand, B2B und E-Commerce.
+        </p>
+
+      </div>
+
+      <div>
+        <h3 class="font-body text-sm font-medium uppercase tracking-wide text-ink-400">Kontakt</h3>
+        <address class="mt-4 text-sm not-italic leading-relaxed text-ink-300">
+          DDM Data Driven Marketing GmbH<br />
+          Wiesenstr. 21A<br />
+          40549 Düsseldorf<br />
+          <a href="mailto:info@datadrivenmarketing.de" class="hover:text-white">info@datadrivenmarketing.de</a>
+        </address>
+      </div>
+
+      <div>
+        <h3 class="font-body text-sm font-medium uppercase tracking-wide text-ink-400">Rechtliches</h3>
+        <ul class="mt-4 space-y-2 text-sm text-ink-300" role="list">
+          <li><a href="/impressum" class="hover:text-white">Impressum</a></li>
+          <li><a href="/datenschutz" class="hover:text-white">Datenschutzerklärung</a></li>
+          <li><button type="button" class="text-left hover:text-white" onclick="openConsentBanner(); return false;">Cookie-Einstellungen</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-ink-800">
+      <div class="container-page py-6 text-xs text-ink-400">
+        <p>
+          © <span id="year"></span> DDM Data Driven Marketing GmbH
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <script src="../../script.js"></script>
+</body>
+</html>
